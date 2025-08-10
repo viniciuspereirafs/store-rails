@@ -1,0 +1,49 @@
+plugins:
+  - rubocop-rails
+
+AllCops:
+  NewCops: enable
+  TargetRubyVersion: 3.3
+  Exclude:
+    - 'vendor/**/*'
+    - 'tmp/**/*'
+    - 'bin/**/*'
+    - 'db/schema.rb'
+    - 'db/migrate/**/*'
+    - 'config/routes.rb'
+    - 'node_modules/**/*'
+
+# Permitir arquivos gerados pelo Rails
+Rails/SkipsModelValidations:
+  Enabled: false
+
+# Permitir linhas um pouco mais longas para URLs e outras strings
+Layout/LineLength:
+  Max: 120
+
+# Permitir blocos um pouco maiores (comum em Rails)
+Metrics/BlockLength:
+  Exclude:
+    - 'config/**/*'
+    - 'test/**/*'
+    - 'spec/**/*'
+
+# Permitir métodos um pouco maiores
+Metrics/MethodLength:
+  Max: 15
+
+# Permitir classes um pouco maiores (controllers podem ter várias actions)
+Metrics/ClassLength:
+  Max: 150
+
+# Configurações de documentação (opcional para projetos pessoais)
+Style/Documentation:
+  Enabled: false
+
+# Permitir strings frozen comment opcional
+Style/FrozenStringLiteralComment:
+  Enabled: false
+
+# Permitir estilo compacto para módulos (evita conflitos)
+Style/ClassAndModuleChildren:
+  Enabled: false
